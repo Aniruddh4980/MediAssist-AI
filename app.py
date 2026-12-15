@@ -30,7 +30,7 @@ DEFAULT_SEARCH_TERM = (
 DEFAULT_PERSIST_DIR = "./chroma_db"
 MAX_PUBMED_ARTICLES = 300
 DEFAULT_TOP_K = 5
-MAX_ANSWER_CHARS = 1000
+MAX_ANSWER_CHARS = 5000
 
 
 # --------------------------------------------------
@@ -219,7 +219,7 @@ if query := st.chat_input("Ask a question about intermittent fasting..."):
                     result = rag.generate_response(
                         query=q_text,
                         n_results=DEFAULT_TOP_K,
-                        max_tokens=260,
+                        max_tokens=1000,
                     )
 
                 answer = (result.get("answer") or "")[:MAX_ANSWER_CHARS]
