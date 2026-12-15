@@ -3,8 +3,10 @@
 **MediAssist-AI** is a Retrieval-Augmented Generation (RAG) clinical evidence Q&A tool designed to help healthcare providers and researchers quickly synthesize peer-reviewed PubMed literature on **intermittent fasting (IF)** (e.g., 16:8, 5:2, alternate-day fasting) for **obesity, Type 2 Diabetes, and metabolic disorders**.
 
 ---
-Live Link:
+#### Live Link: https://mediassist-int-ai.streamlit.app
 ---
+
+![app](imgs/app.jpg)
 
 ## 📋 Problem Statement
 
@@ -25,7 +27,7 @@ Clinicians and medical researchers evaluating intermittent fasting face three ma
 - **Interactive Streamlit Web App (`app.py`):**
   - **Sidebar PubMed Ingestion:** Search PubMed directly from the sidebar (`PubMed Search Query`, `Max Articles` up to 300, and `Search`) to index literature on demand.
   - **Per-Session Isolation:** Isolates chat history and vector collections per browser session (`uuid4`) so concurrent users on different machines never overwrite each other's workspace.
-  - **Concise, Cited Answers:** Limits responses to **$\le 1,000$ characters** with inline `[PMID: ...]` citations and expandable **View Cited Sources** panels.
+  - **Concise, Cited Answers:** Limits responses to **$\le 5,000$ characters** with inline `[PMID: ...]` citations and expandable **View Cited Sources** panels.
 
 ---
 
@@ -39,7 +41,7 @@ MediAssist-AI/
 ├── rag_pipeline.py      # MediAssistRAGPipeline (context retrieval, prompt builder & Groq LLM)
 ├── main.py              # CLI pipeline script for batch PubMed retrieval & ChromaDB ingestion
 ├── query_mediassist.py  # CLI script for running standalone RAG queries
-├── requirements.txt     # Python dependencies
+├── .env.example         # Environment Varible example file
 └── README.md            # Project documentation
 ```
 
@@ -67,19 +69,8 @@ cd MediAssist-AI
 ### 2. Create a Virtual Environment & Install Dependencies
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate        # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Example `requirements.txt`:
-
-```text
-streamlit
-chromadb
-sentence-transformers
-groq
-requests
+uv venv
+uv sync
 ```
 
 ### 3. Configure Environment Variables
@@ -93,14 +84,14 @@ export GROQ_API_KEY="your_groq_api_key_here"
 *(Optional)* You can also specify a preferred Groq model:
 
 ```bash
-export GROQ_MODEL="llama-3.3-70b-versatile"
+export GROQ_MODEL="qwen/qwen3.8-27b"
 ```
 
 For **Streamlit Community Cloud**, add `GROQ_API_KEY` (and optionally `GROQ_MODEL`) in **App Settings → Secrets**:
 
 ```toml
 GROQ_API_KEY = "your_groq_api_key_here"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+GROQ_MODEL = "qwen/qwen3.8-27b"
 ```
 
 ---
@@ -136,3 +127,7 @@ python query_mediassist.py
 ## ⚠️ Medical Disclaimer
 
 **MediAssist-AI** is intended for research and informational decision-support purposes only. Generated summaries are derived from retrieved PubMed abstracts and do not constitute formal medical advice, diagnosis, or clinical treatment guidelines. Always consult primary peer-reviewed publications and clinical judgment for patient care decisions.
+
+## 📄 License
+
+This project is distributed under the MIT License, as referenced by the repository's `LICENSE` file.

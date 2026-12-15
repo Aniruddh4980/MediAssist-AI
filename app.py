@@ -180,13 +180,6 @@ with st.sidebar:
 # --------------------------------------------------
 
 st.markdown('<div class="gradient-header">🩺 MediAssist-AI</div>', unsafe_allow_html=True)
-st.markdown(
-    f'<div class="sub-caption">'
-    f'Evidence Q&amp;A on intermittent fasting &bull; Session index: '
-    f'<strong>{vector_store.count()}</strong> articles &bull; Max <strong>{MAX_ANSWER_CHARS}</strong> chars'
-    f'</div>',
-    unsafe_allow_html=True,
-)
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
